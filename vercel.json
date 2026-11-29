@@ -1,0 +1,50 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "node scripts/build.mjs --vercel",
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "production": true
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/workspace",
+      "destination": "/Open%20Billing%20Replay.html"
+    },
+    {
+      "source": "/guide",
+      "destination": "/Quick%20Start.html"
+    },
+    {
+      "source": "/evidence",
+      "destination": "/evidence.html"
+    },
+    {
+      "source": "/October/:asset*",
+      "destination": "/api/assets?path=October/:asset*"
+    },
+    {
+      "source": "/October%20results/:asset*",
+      "destination": "/api/assets?path=October%20results/:asset*"
+    }
+  ]
+}

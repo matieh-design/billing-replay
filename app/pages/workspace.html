@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light"><meta name="description" content="Reconcile signed contract terms and metered usage to issued bills, then trace the period close to its source records."><title>Summary | Billing Replay</title>
+  <link rel="stylesheet" href="app/report.css"><link rel="stylesheet" href="app/operations.css">
+  <link rel="stylesheet" href="app/billing-sheet.css"><link rel="stylesheet" href="app/meter-sheet.css"><link rel="stylesheet" href="app/evidence-sheet.css"><link rel="stylesheet" href="app/summary.css"><link rel="stylesheet" href="app/action-dashboard.css">
+  <link rel="stylesheet" href="app/materials.css">
+</head>
+<body class="ops-app" data-section="summary">
+<a class="skip-link" id="skipWorkspace" href="#workspace">Skip to workspace</a>
+<div class="workspace-chrome">
+<header class="masthead ops-mast">
+  <a class="mast" href="/" aria-label="Billing Replay home"><span class="mark-case" aria-hidden="true"><span class="mark"></span></span><b>Billing Replay</b></a>
+  <span class="environment">Local workspace</span>
+  <div class="mast-tools"><label><span class="period-label">Service period</span> <select id="period" aria-label="Service period" disabled><option>Loading</option></select></label><a id="settingsLink" href="#settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8m4 0h4M4 17h2m4 0h10"/><circle cx="14" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a><a href="/guide" title="Guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg><span>Guide</span></a></div>
+</header>
+<nav class="ops-nav" aria-label="Billing operations">
+  <a href="#summary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18m-11 0v10"/></svg>Summary</a><a href="#actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 2 2 4-5m3 3h9M3 17l2 2 4-5m3 3h9"/></svg>Actions</a><a href="#contracts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5Zm9 0v5h5M8 12h8m-8 4h5"/></svg>Contracts</a><a href="#usage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M6 16v-5m4 5V7m4 9V4m4 12v-6"/></svg>Usage</a><a href="#billing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-2-1.5-2.5 1.5-2.5-1.5L9.5 21 7 19.5 5 21ZM8 7h8m-8 4h8m-8 4h4"/></svg>Billing</a><a href="#close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4Zm4 0v16m3-8 2 2 4-5"/></svg>Period close</a>
+</nav>
+</div>
+<main>
+  <aside id="publishedSnapshot" class="published-snapshot" hidden><strong>Published October workpapers</strong> <a href="#summary">Period summary</a> <a id="workspaceEntry" href="/workspace">Open monthly workspace</a></aside>
+  <aside id="sharedWorkspace" class="published-snapshot" hidden><strong>Shared demo workspace</strong> Changes are visible to everyone. <a href="?snapshot=published#summary">Published October workpapers</a></aside>
+  <p id="error" role="alert" hidden></p><p id="opsStatus" class="ops-status" role="status" hidden></p>
+  <p id="testSnapshot" class="notice" hidden>This period uses test data.</p>
+  <div id="workspace" tabindex="-1"><h1>Summary</h1><p>Opening the service period…</p></div>
+  <noscript><p>Enable JavaScript to open the workspace. The <a href="/api/assets?path=October%20results%2FOctober%20journal%20entries.xlsx">October journal workbook</a> and <a href="/guide">run guide</a> are also available.</p></noscript>
+</main>
+<footer class="ops-footer">Billing Replay <span>Local file workspace</span></footer>
+<script src="app/vendor/jszip.min.js"></script>
+<script src="assets/workspace.js"></script>
+</body></html>

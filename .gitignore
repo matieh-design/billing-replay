@@ -1,0 +1,24 @@
+.DS_Store
+.hallmark/
+.vercel/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Financial source/export files belong in the database, outside the code checkout.
+*.csv
+*.tsv
+*.pdf
+*.xlsx
+*.zip
+/October/
+/October results/
+/checks/fixtures/
+/published/
+/app/october.js

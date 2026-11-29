@@ -1,0 +1,83 @@
+name: Test and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Application checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: billing_replay_test
+          POSTGRES_PASSWORD: local_test
+        ports:
+          - 5432/tcp
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Reconciliation, database and application checks
+        run: npm test
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:local_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/billing_replay_test
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Hosted browser and database checks
+        env:
+          BILLING_BROWSER_CHANNEL: chromium
+          TEST_DATABASE_URL: postgresql://postgres:local_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/billing_replay_test
+        run: npm run test:hosted
+
+  deploy:
+    name: Release verified commit
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+    concurrency:
+      group: production-deployment
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Advance the production branch
+        id: release
+        shell: bash
+        run: |
+          set -eu
+          : "${PRODUCTION_URL:?Set the production URL in repository variables}"
+          git fetch --no-tags origin refs/heads/main
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Its own checks will determine release."
+            exit 0
+          fi
+          git push origin "$GITHUB_SHA:refs/heads/production"
+          echo "promoted=true" >> "$GITHUB_OUTPUT"
+      - name: Check the live application
+        if: steps.release.outputs.promoted == 'true'
+        run: node scripts/check-release.mjs

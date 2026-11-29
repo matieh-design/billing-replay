@@ -1,0 +1,200 @@
+.billing-statement {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2.85fr);
+  grid-template-areas:
+    "net net expected"
+    "net net issued"
+    "bar bar held"
+    "under over basis";
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+}
+.billing-statement::before {
+  content: "";
+  grid-area: net / net / over / over;
+  background: var(--color-spine);
+}
+.billing-statement .billing-totals, .billing-statement .billing-breakdown { display: contents; }
+.billing-statement .billing-totals > div, .billing-statement .billing-breakdown > div {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.billing-statement .billing-totals > div:nth-child(1) { grid-area: expected; }
+.billing-statement .billing-totals > div:nth-child(2) { grid-area: issued; }
+.billing-statement .billing-breakdown > div:nth-child(3) { grid-area: held; }
+.billing-statement .billing-totals > div:nth-child(-n+2),
+.billing-statement .billing-breakdown > div:nth-child(3) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--space-md);
+  margin-inline: var(--space-lg);
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--color-rule);
+}
+.billing-statement .billing-totals > div:first-child { padding-top: var(--space-md); }
+.billing-statement :is(.billing-totals, .billing-breakdown) dt {
+  color: var(--color-ink-2);
+  font: 550 var(--text-md)/1.25 var(--font-body);
+}
+.billing-statement :is(.billing-totals, .billing-breakdown) dd {
+  margin: 0 0 0 auto;
+  color: var(--color-ink);
+  font: 390 1.85rem/1.12 var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: anywhere;
+}
+.billing-statement .billing-breakdown > div:nth-child(3) dd {
+  font: 650 var(--text-lg)/1.2 var(--font-body);
+}
+.billing-statement .billing-totals > div:nth-child(3) {
+  grid-area: net;
+  display: grid;
+  align-content: center;
+  justify-content: start;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-lg) var(--space-2xs);
+}
+.billing-statement .billing-totals > div:nth-child(3) dt { color: var(--color-spine-text); }
+.billing-statement .billing-totals > div:nth-child(3) dd {
+  margin: 0;
+  color: var(--color-copper);
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1.02;
+}
+.billing-variance-bar {
+  position: relative;
+  display: flex;
+  grid-area: bar;
+  align-self: center;
+  height: .4rem;
+  margin-inline: var(--space-lg);
+  background: var(--color-spine-raised);
+}
+.billing-variance-bar span { flex-basis: 0; background: var(--color-copper); }
+.billing-variance-bar span + span { background: var(--color-spine-soft); box-shadow: inset 1px 0 var(--color-spine); }
+.billing-statement .billing-breakdown > div:nth-child(-n+2) {
+  display: block;
+  padding: 0 var(--space-lg) var(--space-md);
+}
+.billing-statement .billing-breakdown > div:first-child { grid-area: under; padding-right: var(--space-2xs); }
+.billing-statement .billing-breakdown > div:nth-child(2) { grid-area: over; padding-left: var(--space-2xs); text-align: right; }
+.billing-statement .billing-breakdown > div:nth-child(-n+2) dt {
+  color: var(--color-spine-soft);
+  font-size: var(--text-sm);
+  font-weight: 450;
+}
+.billing-statement .billing-breakdown > div:nth-child(-n+2) dd {
+  margin-top: var(--space-3xs);
+  color: var(--color-spine-text);
+  font: 550 var(--text-lg)/1.15 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+.billing-statement .billing-basis {
+  grid-area: basis;
+  align-self: center;
+  margin: 0;
+  padding: var(--space-xs) var(--space-lg) var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: 1.32;
+}
+.billing-issuance { display: block; color: var(--color-ink-2); }
+#billingComparison .op-block { margin-top: var(--space-lg); }
+#billingComparison .op-subhead { align-items: baseline; }
+#billingCount { color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.billing-result {
+  display: inline-block;
+  padding: var(--space-3xs) var(--space-xs);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.billing-result.review { background: var(--color-copper-wash); color: var(--color-signal); }
+.billing-result.credit { background: var(--color-credit-wash); color: var(--color-credit); }
+.billing-result.held { background: var(--color-paper-3); color: var(--color-muted); }
+.billing-result.matched { background: var(--color-match-wash); color: var(--color-success); }
+.billing-line .billing-difference { font-weight: 720; }
+.billing-line:has(.credit) .billing-difference { color: var(--color-credit); }
+.billing-line:has(.held) .billing-difference { color: var(--color-muted); }
+.billing-line [data-billing-row]:focus-visible { outline-offset: -3px; }
+.billing-line [data-billing-row]:active { background: var(--color-selected); }
+.billing-detail .billing-evidence {
+  border-bottom: 1px solid var(--color-rule-strong);
+  padding: var(--space-lg);
+  background: var(--color-paper-2);
+}
+.billing-evidence h3 { margin-bottom: var(--space-xs); color: var(--color-ink); }
+.billing-evidence dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
+  column-gap: var(--space-sm);
+  border-top: 1px solid var(--color-rule);
+  padding-block: var(--space-xs);
+}
+.billing-evidence dt { color: var(--color-muted); font-weight: 550; }
+.billing-evidence dd { font-variant-numeric: tabular-nums; }
+.billing-evidence p { margin-block: var(--space-xs) 0; }
+.billing-evidence .revenue-lines { min-width: 0; }
+.billing-evidence .revenue-lines th.num { text-align: right; }
+@media (min-width: 651px) {
+  #billingFilterFields { column-gap: var(--space-md); margin-block: var(--space-md); }
+  #billingComparison .op-table > table { min-width: 58rem; }
+  #billingComparison .op-table > table:has(.has-draft) { min-width: 66rem; }
+  #billingComparison thead th button { white-space: nowrap; }
+  #billingComparison .billing-line > th { width: 25%; min-width: 15rem; }
+  #billingComparison .billing-line button { min-height: 44px; }
+  #billingComparison .billing-line > td, #billingComparison .billing-line > th { border-bottom-color: var(--color-rule); }
+  #billingComparison .billing-line > td:last-child { width: 1%; }
+}
+@media (min-width: 651px) and (max-width: 74rem) {
+  #billingComparison .billing-line > th, #billingComparison .op-table > table > thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    border-right: 1px solid var(--color-rule-strong);
+  }
+  #billingComparison .billing-line > th { min-width: 17.5rem; }
+}
+@media (max-width: 650px) {
+  .billing-statement {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "net net" "bar bar" "under over"
+      "expected expected" "issued issued" "held held" "basis basis";
+  }
+  .billing-statement .billing-totals > div:nth-child(3) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 var(--space-xs);
+    padding: var(--space-sm) var(--space-md) var(--space-xs);
+  }
+  .billing-statement .billing-totals > div:nth-child(3) dd { font-size: 2.5rem; margin-left: auto; }
+  .billing-variance-bar { margin-inline: var(--space-md); }
+  .billing-statement .billing-breakdown > div:nth-child(-n+2) { padding: var(--space-xs) var(--space-md) var(--space-sm); }
+  .billing-statement .billing-totals > div:nth-child(-n+2),
+  .billing-statement .billing-breakdown > div:nth-child(3) { margin-inline: var(--space-md); padding-block: var(--space-2xs); }
+  .billing-statement .billing-totals > div:first-child { padding-top: var(--space-xs); }
+  .billing-statement :is(.billing-totals, .billing-breakdown) dd { font-size: var(--text-title); }
+  .billing-statement .billing-basis { padding: var(--space-xs) var(--space-md); font-size: var(--text-xs); }
+  #billingComparison .op-block { margin-top: var(--space-md); }
+  .billing-line > th { background: var(--color-transparent); }
+  .billing-line button { font-size: var(--text-md); }
+  .billing-line > td.num { padding-top: var(--space-2xs); border-top: 1px solid var(--color-rule); font-weight: 600; }
+  .billing-line > td.billing-difference { font-weight: 720; }
+  .billing-detail .billing-evidence { padding: var(--space-md) var(--space-sm); }
+  .billing-evidence dl > div { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}
+@media (max-width: 359px) {
+  #billingComparison .op-subhead { gap:var(--space-2xs); }
+  #billingComparison .op-subhead h2 { font-size:1.45rem; }
+}

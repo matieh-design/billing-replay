@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare signed contracts and metered usage with issued bills, then trace each revenue adjustment to its source.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Billing Replay">
+  <meta property="og:description" content="Compare signed contracts and metered usage with issued bills, then trace each revenue adjustment to its source.">
+  <meta property="og:url" content="https://billing-replay.vercel.app/">
+  <meta property="og:image" content="https://billing-replay.vercel.app/app/assets/materials/tape-contracts.webp">
+  <meta name="color-scheme" content="dark">
+  <title>Billing Replay</title>
+  <link rel="preload" as="image" href="app/assets/materials/tape-contracts.webp" type="image/webp">
+  <link rel="stylesheet" href="app/landing.css">
+  <script defer src="assets/landing.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contracts">Skip to content</a>
+  <main id="main" tabindex="-1">
+    <div class="journey">
+      <div class="journey-art" aria-hidden="true"></div>
+      <div class="journey-ui">
+        <header class="journey-mast">
+          <div class="wrap mast-inner">
+            <a class="brand" href="/" aria-label="Billing Replay home"><span class="ledger-mark" aria-hidden="true"></span>Billing Replay</a>
+            <nav aria-label="Main navigation">
+              <a class="guide-link" href="/guide" aria-label="Run guide"><span class="guide-full">Run guide</span><span class="guide-short" aria-hidden="true">Guide</span><span class="link-mark" aria-hidden="true"></span></a>
+              <a class="open-workspace" href="/workspace#summary">Open workspace<span class="arrow" aria-hidden="true"></span></a>
+            </nav>
+          </div>
+        </header>
+        <div class="journey-rail">
+          <div class="wrap rail-inner">
+            <a class="next-chapter" href="#usage"><span class="down-mark" aria-hidden="true"></span><span>Scroll the workflow</span></a>
+            <nav class="journey-nav" aria-label="Workflow chapters">
+              <a href="#contracts">Contracts</a><a href="#usage">Usage</a><a href="#reconciliation">Reconciliation</a>
+            </nav>
+            <a class="workpapers-cut" href="#workpapers">Workpapers<span class="down-mark" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="journey-chapters">
+        <section class="journey-chapter" id="contracts" aria-labelledby="contracts-title" data-workpaper="proof-contract">
+          <img class="material-plate" src="app/assets/materials/tape-contracts.webp" width="1024" height="508" alt="" fetchpriority="high">
+          <div class="wrap chapter-copy">
+            <h1 id="contracts-title">From contract<br><em>to close.</em></h1>
+            <p>Use the signed order form and its amendments to establish the fee, included runs and overage rate for the service period.</p>
+            <div class="chapter-actions">
+              <a class="chapter-action" href="/workspace#contracts">Review contracts<span class="arrow" aria-hidden="true"></span></a>
+              <a class="chapter-link" href="/workspace?snapshot=published#summary">Published October close<span class="link-mark" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </section>
+        <section class="journey-chapter" id="usage" aria-labelledby="usage-title" data-workpaper="proof-usage">
+          <img class="material-plate" src="app/assets/materials/tape-usage.webp" width="1024" height="508" alt="" decoding="sync">
+          <div class="wrap chapter-copy">
+            <h2 id="usage-title">Account for<br><em>every run.</em></h2>
+            <p>Match metered runs to customers, check unassigned activity and apply the signed allowance to verified usage.</p>
+            <a class="chapter-action" href="/workspace#usage">Inspect usage<span class="arrow" aria-hidden="true"></span></a>
+          </div>
+        </section>
+        <section class="journey-chapter" id="reconciliation" aria-labelledby="reconciliation-title" data-workpaper="proof-invoice">
+          <img class="material-plate" src="app/assets/materials/tape-reconciliation.webp" width="1024" height="508" alt="" decoding="sync">
+          <div class="wrap chapter-copy">
+            <h2 id="reconciliation-title">Reconcile<br><em>the books.</em></h2>
+            <p>Compare expected charges with issued bills. Then compare earned revenue with the ledger and review the proposed journal entries.</p>
+            <div class="chapter-actions"><a class="chapter-action" href="/workspace#billing">Compare billing<span class="arrow" aria-hidden="true"></span></a><a class="chapter-link" href="/workspace#close">Review period close<span class="link-mark" aria-hidden="true"></span></a></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="proof-band">
+    <section class="proof-reader wrap" id="workpapers" data-proof-reader aria-labelledby="proof-title">
+      <header class="proof-header">
+        <div>
+          <h2 id="proof-title">The workpapers</h2>
+          <p class="proof-period">Published close</p>
+        </div>
+        <div class="proof-destinations">
+          <a class="proof-link" href="/workspace?snapshot=published#billing">Trace the proposed billing credit<span class="arrow" aria-hidden="true"></span></a>
+          <a class="proof-source" href="/workspace?snapshot=published#close">View the revenue accrual workpaper</a>
+        </div>
+      </header>
+      <nav class="proof-tabs" aria-label="Evidence stages">
+        <a id="proof-tab-contract" href="#proof-contract">Contract</a>
+        <a id="proof-tab-usage" href="#proof-usage">Usage</a>
+        <a id="proof-tab-invoice" href="#proof-invoice">Invoice</a>
+      </nav>
+      <article class="proof-panel" id="proof-contract" data-proof-panel>
+        <div class="proof-figure">
+          <p class="proof-number">Terms</p>
+          <p class="proof-unit">Contract allowance</p>
+        </div>
+        <div class="proof-detail">
+          <h3>Amended allowance</h3>
+          <p>Use the signed amendment and its effective date to establish the allowance for the service period.</p>
+          <a class="proof-source" href="/workspace?snapshot=published#contracts">Open signed contracts</a>
+        </div>
+      </article>
+      <article class="proof-panel" id="proof-usage" data-proof-panel>
+        <div class="proof-figure">
+          <p class="proof-number">Runs</p>
+          <p class="proof-unit">Metered usage</p>
+        </div>
+        <div class="proof-detail">
+          <h3>Verified usage</h3>
+          <p>Trace the verified run count and the excess runs priced at the signed overage rate.</p>
+          <a class="proof-source" href="/workspace?snapshot=published#usage">Open metered usage</a>
+        </div>
+      </article>
+      <article class="proof-panel" id="proof-invoice" data-proof-panel>
+        <div class="proof-figure">
+          <p class="proof-number">Credit</p>
+          <p class="proof-unit">Issued charges</p>
+        </div>
+        <div class="proof-detail">
+          <h3>Issued invoice</h3>
+          <p>Compare the reconstructed usage charge with the issued invoice and inspect the proposed correction.</p>
+          <a class="proof-source" href="/workspace?snapshot=published#billing">Open billing workpapers</a>
+        </div>
+      </article>
+    </section>
+    </div>
+    <section class="directory wrap" aria-labelledby="directory-title">
+      <h2 id="directory-title">Workspace index</h2>
+      <nav class="schedules" aria-label="Schedules in your selected period">
+        <a href="/workspace#contracts"><strong>Contracts</strong><span>Signed terms and amendments</span><i class="link-mark" aria-hidden="true"></i></a>
+        <a href="/workspace#usage"><strong>Usage</strong><span>Monthly runs by customer account</span><i class="link-mark" aria-hidden="true"></i></a>
+        <a href="/workspace#billing"><strong>Billing</strong><span>Expected and issued charges</span><i class="link-mark" aria-hidden="true"></i></a>
+        <a href="/workspace#close"><strong>Period close</strong><span>Revenue and journal entries</span><i class="link-mark" aria-hidden="true"></i></a>
+      </nav>
+    </section>
+  </main>
+  <footer class="landing-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#main"><span class="ledger-mark" aria-hidden="true"></span>Billing Replay</a>
+      <nav aria-label="Footer navigation"><a href="/guide">Run guide</a><a href="/workspace#summary">Period summary</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

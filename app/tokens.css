@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("assets/source-sans-3.woff2") format("woff2");
+  font-style: normal; font-weight: 200 900; font-display: swap;
+}
+:root {
+  --font-display: Baskerville, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --color-paper: #f3efe9; --color-paper-2: #fcf9f4; --color-paper-3: #e9e4dd;
+  --color-ink: #1f201f; --color-ink-2: #383532; --color-muted: #55514e;
+  --color-rule: #c5beb6; --color-rule-strong: #8b827a; --color-field: #766d65;
+  --color-accent: #92421f; --color-accent-ink: var(--color-paper-2); --color-focus: var(--color-accent);
+  --color-spine: #0b0c0d; --color-spine-text: #f7ede0; --color-spine-soft: #c0bbb6;
+  --color-spine-rule: #4a4541; --color-track: #615953; --color-spine-raised: #2c2927;
+  --color-copper: #f9a365; --color-copper-wash: #f4e4d6; --color-folder: #ab714c;
+  --color-signal: #703711; --color-error: #862f28; --color-success: #414e54;
+  --color-credit: #69445c; --color-credit-wash: #eee5eb; --color-match-wash: #e3e7e7;
+  --color-selected: #eedfd3; --color-transparent: transparent;
+  --shadow-document: 0 12px 20px rgb(36 30 25 / .16);
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-xs: .8125rem; --text-sm: .9375rem; --text-md: 1rem; --text-lg: 1.25rem;
+  --text-section: 2rem; --text-display: 3.25rem; --text-lead: 1.25rem; --text-title: 1.375rem;
+  --radius-card: 0px; --radius-input: 4px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -.045em; --display-weight: 400; --container: 1440px; --gutter: 48px;
+}

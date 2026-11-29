@@ -1,0 +1,115 @@
+/* The artwork belongs to the chapter. Keep the working schedules on solid graphite. */
+@media screen {
+  :root {
+    color-scheme: dark;
+    --color-paper: #111214;
+    --color-paper-2: #191a1d;
+    --color-paper-3: #25262a;
+    --color-ink: #f3eee7;
+    --color-ink-2: #dedbd5;
+    --color-muted: #b8b7b4;
+    --color-rule: #3d3e43;
+    --color-rule-strong: #65666b;
+    --color-field: #87888c;
+    --color-spine: #0a0a0c;
+    --color-spine-text: #f6f0e9;
+    --color-spine-soft: #c3bfb9;
+    --color-spine-rule: #37373b;
+    --color-spine-raised: #27282b;
+    --color-accent: #dfdbd5;
+    --color-accent-ink: #101113;
+    --color-copper: #f0a578;
+    --color-copper-wash: #38291f;
+    --color-folder: #e5a16e;
+    --color-signal: #ffc797;
+    --color-error: #ffa8a1;
+    --color-success: #c2dbd2;
+    --color-credit: #e6b7d6;
+    --color-credit-wash: #352936;
+    --color-match-wash: #23312e;
+    --color-selected: #2d2c2e;
+    --tracking-display: -.035em;
+  }
+  body {
+    --chapter-art: url("assets/materials/tape-contracts.webp");
+    --chapter-crop: 68% 52%;
+    --chapter-width: clamp(11rem, 24vw, 23rem);
+    --color-focus: var(--color-accent);
+    accent-color: var(--color-accent);
+    caret-color: var(--color-accent);
+  }
+  body:is([data-section="usage"], [data-section="actions"]) {
+    --chapter-art: url("assets/materials/tape-usage.webp");
+    --chapter-crop: 64% 68%;
+    --color-accent: #afd3ff;
+    --color-selected: #202d3d;
+  }
+  body:is([data-section="billing"], [data-section="close"]) {
+    --chapter-art: url("assets/materials/tape-reconciliation.webp");
+    --chapter-crop: 72% 51%;
+    --color-accent: #ffb49f;
+    --color-selected: #3a2928;
+  }
+
+  .workspace-chrome, .guide .ops-mast {border-bottom: 1px solid var(--color-spine-rule);}
+  .ops-mast .mark {background: currentColor;}
+  .mast-tools a:hover, .mast-tools a[aria-current] {color: var(--color-accent);}
+  .ops-nav a[aria-current] {border-color: var(--color-accent);}
+  .ops-nav a[aria-current] svg {color: var(--color-accent);}
+  .op-heading, .guide-layout > h1 {
+    position: relative;
+    min-height: 6rem;
+    padding-inline-end: calc(var(--chapter-width) + var(--space-lg));
+  }
+  .op-heading::after, .guide-layout > h1::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: var(--chapter-width);
+    pointer-events: none;
+    background: var(--chapter-art) var(--chapter-crop) / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 26%);
+  }
+  .op-heading h1, .guide-layout > h1 {
+    font-size: clamp(2.65rem, 4.1vw, 3.8rem);
+    letter-spacing: -.04em;
+  }
+  .op-heading h1:focus-visible {
+    outline: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .1em;
+  }
+  .guide-layout > h1 {display: flex; align-items: center;}
+
+  .settings-intake .import-banner {border-top: 1px solid var(--color-field);}
+  .action-spotlight {background: var(--color-selected);}
+  .action-all[aria-pressed="true"]::before, .action-bar[aria-pressed="true"] .action-track i {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .meter-owned, .meter-key:not(.unowned, .zero, .missing)::before {background: var(--color-accent);}
+  .revenue-types input:checked + span {color: var(--color-accent-ink); background: var(--color-accent);}
+  .settings-intake .import-banner button {color: var(--color-accent-ink); background: var(--color-accent); border-color: var(--color-accent);}
+  button.primary:hover, .settings-intake .import-banner button:hover {color: var(--color-spine); background: var(--color-spine-text);}
+  ::selection {color: var(--color-spine); background: var(--color-spine-text);}
+}
+
+@media screen and (max-width: 850px) {
+  body {--chapter-width: clamp(5.5rem, 18vw, 10rem);}
+  .op-heading, .guide-layout > h1 {min-height: 5rem;}
+}
+@media screen and (max-width: 680px) {
+  body {--chapter-width: clamp(3.3rem, 17vw, 6.5rem);}
+  .op-heading, .guide-layout > h1 {min-height: 0; padding-inline-end: 0;}
+  .op-heading h1, .guide-layout > h1 {
+    padding-inline-end: calc(var(--chapter-width) + .5rem);
+    font-size: clamp(1.95rem, 6.6vw, 2.65rem);
+  }
+  .op-heading::after, .guide-layout > h1::after {height: 2.35rem; background-size: auto 140%;}
+}
+@media print {
+  :root {color-scheme: light;}
+}

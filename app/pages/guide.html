@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Quick start | Billing Replay</title>
+  <meta name="description" content="Import a service period, reconcile billing, and review the accounting close.">
+  <link rel="stylesheet" href="app/report.css">
+  <link rel="stylesheet" href="app/operations.css">
+  <link rel="stylesheet" href="app/materials.css">
+  <script defer src="assets/navigation.js"></script>
+</head>
+<body class="guide" data-section="guide">
+  <header class="masthead ops-mast">
+    <a class="mast" href="/" aria-label="Billing Replay home"><span class="mark-case" aria-hidden="true"><span class="mark"></span></span><b>Billing Replay</b></a>
+    <div class="mast-tools"><a href="/workspace#summary">Open period summary</a></div>
+  </header>
+
+  <main class="guide-layout">
+    <h1>Quick start</h1>
+
+    <section>
+      <h2><a href="/workspace?snapshot=published#summary">Published October close</a></h2>
+      <p>Open an October finding to see its customer, amount, source records and next step. The <a href="/api/assets?path=October%20results%2FOctober%20journal%20entries.xlsx">journal workbook</a> pairs each proposed entry with its calculation.</p>
+    </section>
+    <section>
+      <h2><a href="/workspace#billing">Reconcile billing</a></h2>
+      <p>Select a customer charge to compare what was due with what was billed. <a href="/workspace#close">Period close</a> compares earned and posted revenue. <a href="/workspace#actions">Actions</a> lists corrections and unresolved items.</p>
+    </section>
+    <section>
+      <h2><a href="/workspace#settings">Import a period</a></h2>
+      <p>In Settings, choose the period’s source folder, select <strong>Validate folder</strong>, then <strong>Apply snapshot</strong>. Open <a href="/workspace#summary">Summary</a> to see the new results. For the November rerun, <a href="/api/assets?path=published%2Frerun.zip">download the rerun files</a>, extract the ZIP and select its <code>period</code> folder. The <code>amendment</code> folder contains the signed PDF for contract review.</p>
+    </section>
+  </main>
+</body>
+</html>
